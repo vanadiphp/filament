@@ -34,10 +34,7 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies
-        run: |
-          composer config repositories.chrome '{"type":"vcs","url":"https://github.com/coolsam726/filament-chrome"}'
-          composer config repositories.launcher '{"type":"vcs","url":"https://github.com/coolsam726/filament-panel-launcher"}'
-          composer update --prefer-dist --no-interaction --no-progress --no-ansi
+        run: composer update --prefer-dist --no-interaction --no-progress --no-ansi
 
       - name: Run tests
         run: vendor/bin/pest --ci
@@ -59,10 +56,7 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies
-        run: |
-          composer config repositories.chrome '{"type":"vcs","url":"https://github.com/coolsam726/filament-chrome"}'
-          composer config repositories.launcher '{"type":"vcs","url":"https://github.com/coolsam726/filament-panel-launcher"}'
-          composer update --prefer-dist --no-interaction --no-progress --no-ansi
+        run: composer update --prefer-dist --no-interaction --no-progress --no-ansi
 
       - name: Run Pint
         run: vendor/bin/pint --test
