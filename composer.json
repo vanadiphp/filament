@@ -1,0 +1,85 @@
+{
+    "name": "vanadiphp/filament",
+    "description": "Vanadi Filament composition root — module panels, Panel Launcher, Filament Chrome, and per-company Apps.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "vanadi",
+        "vanadiphp",
+        "filament",
+        "panels",
+        "accounting",
+        "odoo",
+        "laravel"
+    ],
+    "homepage": "https://github.com/vanadiphp/filament",
+    "authors": [
+        {
+            "name": "Sam Maosa",
+            "email": "maosa.sam@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "coolsam/filament-chrome": "@dev",
+        "coolsam/filament-panel-launcher": "@dev",
+        "filament/filament": "^4.5|^5.0",
+        "illuminate/contracts": "^11.28|^12.0|^13.0",
+        "illuminate/database": "^11.28|^12.0|^13.0",
+        "illuminate/support": "^11.28|^12.0|^13.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "larastan/larastan": "^3.1",
+        "orchestra/testbench": "^9.12|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "phpstan/extension-installer": "^1.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Vanadi\\Filament\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Vanadi\\Filament\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Vanadi\\Filament\\VanadiFilamentServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "lint": "vendor/bin/pint --test",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../filament-chrome",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../../filament-panel-launcher",
+            "options": { "symlink": true }
+        }
+    ]
+}
