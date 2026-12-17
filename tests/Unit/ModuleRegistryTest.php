@@ -4,16 +4,12 @@ declare(strict_types=1);
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
-use Filament\Support\Colors\Color;
-use Filament\Support\Icons\Heroicon;
-use Vanadi\Filament\Contracts\VanadiModule;
 use Vanadi\Filament\Support\ModuleRegistry;
-use Vanadi\Filament\Support\PanelDefinition;
 
 it('merges plugins for a shared panel and collects owned panels once', function (): void {
     $registry = new ModuleRegistry;
 
-    $account = new class implements VanadiModule
+    $account = new class
     {
         public function id(): string
         {
@@ -33,15 +29,14 @@ it('merges plugins for a shared panel and collects owned panels once', function 
         public function panels(): array
         {
             return [
-                'accounting' => new PanelDefinition(
-                    id: 'accounting',
-                    path: 'accounting',
-                    brandName: 'Accounting',
-                    owningModuleId: 'account',
-                    sort: 20,
-                    icon: Heroicon::OutlinedBanknotes,
-                    accent: Color::Blue,
-                ),
+                'accounting' => [
+                    'path' => 'accounting',
+                    'brandName' => 'Accounting',
+                    'owningModuleId' => 'account',
+                    'sort' => 20,
+                    'icon' => 'banknotes',
+                    'accent' => 'blue',
+                ],
             ];
         }
 
@@ -70,7 +65,7 @@ it('merges plugins for a shared panel and collects owned panels once', function 
         }
     };
 
-    $etims = new class implements VanadiModule
+    $etims = new class
     {
         public function id(): string
         {

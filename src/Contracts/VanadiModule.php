@@ -7,6 +7,11 @@ namespace Vanadi\Filament\Contracts;
 use Filament\Contracts\Plugin;
 use Vanadi\Filament\Support\PanelDefinition;
 
+/**
+ * Optional contract for modules registered via RegisterVanadiModules.
+ * Domain packages may duck-type the same methods without implementing this interface
+ * so they stay installable without vanadiphp/filament.
+ */
 interface VanadiModule
 {
     public function id(): string;
@@ -22,8 +27,9 @@ interface VanadiModule
 
     /**
      * Panels this module owns (empty if it only contributes plugins).
+     * Values may be PanelDefinition instances or array shapes normalized by ModuleRegistry.
      *
-     * @return array<string, PanelDefinition>
+     * @return array<string, PanelDefinition|array<string, mixed>>
      */
     public function panels(): array;
 

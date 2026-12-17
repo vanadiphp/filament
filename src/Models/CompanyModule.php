@@ -7,6 +7,11 @@ namespace Vanadi\Filament\Models;
 use Illuminate\Database\Eloquent\Model;
 use Vanadi\Filament\Enums\ModuleState;
 
+/**
+ * @property int|string|null $company_id
+ * @property string $module_id
+ * @property ModuleState $state
+ */
 class CompanyModule extends Model
 {
     protected $fillable = [
