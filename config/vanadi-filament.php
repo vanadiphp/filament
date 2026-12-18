@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-use Coolsam\FilamentChrome\Themes\SoftFloatingTheme;
+use Coolsam\FilamentChrome\Support\ThemeSwitcher;
+use Coolsam\FilamentChrome\Themes\ShamarTheme;
 use Vanadi\Account\Models\Company;
 
 return [
@@ -34,10 +35,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Apps page
+    |--------------------------------------------------------------------------
+    | Layout for the Odoo-style Apps installer: grid | tiles | list
+    */
+    'apps' => [
+        'layout' => env('VANADI_FILAMENT_APPS_LAYOUT', 'grid'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Panel overrides (id => settings)
     |--------------------------------------------------------------------------
+    | `settings` is the ERP panel that hosts Apps (owned by CoreModule).
+    | `accounting` is owned by vanadiphp/account.
     */
     'panels' => [
+        'settings' => [
+            'path' => 'settings',
+            'brand' => 'Settings',
+            'sort' => 10,
+        ],
         'accounting' => [
             'path' => 'accounting',
             'brand' => 'Accounting',
@@ -49,16 +67,20 @@ return [
     |--------------------------------------------------------------------------
     | Filament Chrome defaults for Vanadi-owned panels
     |--------------------------------------------------------------------------
+    | Default theme is Shamar. theme_switcher lists every bundled Chrome theme.
+    | Omit `navigation_type` to use the theme default (Shamar → AppInverse).
+    |
+    |   Vanadi::configure()->theme(...)->panel('accounting', fn ($c) => ...);
+    |
     */
     'chrome' => [
-        'navigation_type' => 'app',
-        'theme' => SoftFloatingTheme::class,
-        'theme_switcher' => [
-            SoftFloatingTheme::class,
-        ],
+        'theme' => ShamarTheme::class,
+        // null = defer to active theme (Shamar → AppInverse)
+        'navigation_type' => null,
+        'theme_switcher' => ThemeSwitcher::BUNDLED_THEMES,
         'treeline' => true,
-        'primary' => '#2563EB',
-        'accent' => '#1D4ED8',
+        'primary' => '#F1511B',
+        'accent' => '#286291',
     ],
 
 ];

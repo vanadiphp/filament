@@ -13,6 +13,7 @@ use Vanadi\Filament\Events\RegisterVanadiModules;
 use Vanadi\Filament\Support\ModuleAccess;
 use Vanadi\Filament\Support\ModuleRegistry;
 use Vanadi\Filament\Support\PanelBuilder;
+use Vanadi\Filament\Vanadi\CoreModule;
 
 class VanadiFilamentServiceProvider extends PackageServiceProvider
 {
@@ -31,6 +32,7 @@ class VanadiFilamentServiceProvider extends PackageServiceProvider
     public function packageRegistered(): void
     {
         $this->app->singleton(ModuleRegistry::class);
+        $this->app->singleton(VanadiManager::class);
 
         // Run when PanelRegistry is first resolved (Filament packageBooted), before routes load.
         $this->app->resolving(PanelRegistry::class, function (PanelRegistry $panelRegistry): void {
@@ -57,9 +59,15 @@ class VanadiFilamentServiceProvider extends PackageServiceProvider
 
         /** @var ModuleRegistry $moduleRegistry */
         $moduleRegistry = $this->app->make(ModuleRegistry::class);
+
+        // ERP Settings panel (Apps) is owned by this package, not by Accounting.
+        if (! $moduleRegistry->has(CoreModule::ID)) {
+            $moduleRegistry->register(new CoreModule);
+        }
+
         Event::dispatch(new RegisterVanadiModules($moduleRegistry));
 
-        $builder = new PanelBuilder($moduleRegistry);
+        $builder = new PanelBuilder($moduleRegistry, $this->app->make(VanadiManager::class));
 
         foreach ($moduleRegistry->panelDefinitions() as $panelId => $definition) {
             if ($panelRegistry->get($panelId) !== null) {
