@@ -25,6 +25,15 @@ interface VanadiModule
      */
     public function dependsOn(): array;
 
+    /*
+     * Optional Apps-card presentation (duck-typed; not required by this interface):
+     * description(): string
+     * icon(): Heroicon|BackedEnum|string
+     * logo(): ?string   // image URL; wins over icon when set
+     * color(): string   // accent hex for the card media chip
+     * isSystem(): bool  // hide from Apps; always installed (ERP core)
+     */
+
     /**
      * Panels this module owns (empty if it only contributes plugins).
      * Values may be PanelDefinition instances or array shapes normalized by ModuleRegistry.

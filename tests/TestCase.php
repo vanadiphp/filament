@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Vanadi\Filament\Tests;
 
+use Coolsam\FilamentChrome\FilamentChromeServiceProvider;
+use Coolsam\PanelLauncher\PanelLauncherServiceProvider;
+use Filament\FilamentServiceProvider;
+use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Vanadi\Filament\Tests\Models\Company;
 use Vanadi\Filament\VanadiFilamentServiceProvider;
@@ -20,6 +24,10 @@ abstract class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
+            LivewireServiceProvider::class,
+            FilamentServiceProvider::class,
+            PanelLauncherServiceProvider::class,
+            FilamentChromeServiceProvider::class,
             VanadiFilamentServiceProvider::class,
         ];
     }

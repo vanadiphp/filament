@@ -8,6 +8,7 @@ use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Model;
 use Vanadi\Filament\Enums\ModuleState;
 use Vanadi\Filament\Models\CompanyModule;
+use Vanadi\Filament\Vanadi\CoreModule;
 
 final class ModuleAccess
 {
@@ -20,6 +21,11 @@ final class ModuleAccess
 
     public static function isInstalled(?Model $company, string $moduleId): bool
     {
+        // ERP shell is always available — Settings/Apps are not tenant-gated apps.
+        if ($moduleId === CoreModule::ID) {
+            return true;
+        }
+
         if ($company === null) {
             return true;
         }
